@@ -11,7 +11,7 @@ A collection of LTspice simulations, Python scripts developed as part of the **I
 
 **Results:**
 
-![Q2 Transfer Characteristics](Images/Q2_plott.png)
+![Q2 Transfer Characteristics](Q2_plott.png)
 
 ### Q3 – Output Characteristics
 
