@@ -1,17 +1,4 @@
-"""
-Question 5 - LTspice parametric variation plots
-Reads the 84 exported .txt files from Q5_L_high_output.zip and creates:
-  - ID-VG plots at VDS = 0.4 V
-  - ID-VD plots at VGS = 1.1 V
-for all 14 parameter variations.
 
-Requirements:
-    pip install numpy pandas matplotlib
-
-Run:
-    python Q5_plot_all.py
-Keep Q5_L_high_output.zip in the same folder as this script.
-"""
 
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,7 +11,6 @@ import matplotlib.pyplot as plt
 ZIP_FILE = Path(__file__).with_name("Q5_L_high_output.zip")
 OUTPUT_DIR = Path(__file__).with_name("Q5_plots")
 
-# Values are taken from the Question 5 table in the assignment.
 PARAMETERS = {
     "VTH0": ("VTH0", ["0.30 V", "0.423 V", "0.55 V"]),
     "toxe": ("TOXE", ["1.5 nm", "1.85 nm", "2.5 nm"]),
@@ -45,7 +31,7 @@ PARAMETERS = {
 LEVELS = ["low", "nominal", "high"]
 
 def find_member(names, parameter_key, level, output=False):
-    """Find a file while tolerating the extra dot in Q5_XJ._nominal.txt."""
+   
     suffix = "_output.txt" if output else ".txt"
     expected = f"Q5_{parameter_key}_{level}{suffix}"
     if expected in names:
@@ -64,7 +50,7 @@ def find_member(names, parameter_key, level, output=False):
     raise FileNotFoundError(f"Missing expected file: {expected}")
 
 def read_xy(zip_file, member):
-    """Read two-column LTspice text export (header + tab/space separated data)."""
+   
     with zip_file.open(member) as stream:
         df = pd.read_csv(stream, sep=r"\s+", engine="python")
     if df.shape[1] < 2:
