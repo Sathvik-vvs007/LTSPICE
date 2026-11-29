@@ -1,20 +1,3 @@
-"""
-EC2L104 - Question 4: Physics Check
-
-Automatically finds the three LTspice text files in the same folder as
-this script, even if Windows has added suffixes such as (1) or (3).
-
-Required files (base names):
-    Q2 transfer data
-    Q4 UA_UB_0
-    Q4 mob_100
-
-Install:
-    pip install numpy matplotlib
-
-Run:
-    python Q4_physics_check.py
-"""
 
 from pathlib import Path
 import re
@@ -27,7 +10,7 @@ NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
 
 
 def find_text_file(base_name):
-    """Find a .txt file by base name, allowing Windows duplicate suffixes."""
+
     candidates = sorted(FOLDER.glob(f"{base_name}*.txt"))
 
     # Accept exact base name first, then names such as 'name (1).txt'.
@@ -40,12 +23,12 @@ def find_text_file(base_name):
 
     raise FileNotFoundError(
         f"Could not find '{base_name}.txt' in:\n{FOLDER}\n"
-        "Check the file is in the same folder as this Python script."
+        
     )
 
 
 def read_ltspice_steps(file_path):
-    """Read LTspice stepped data for Vds=50m and Vds=1.1."""
+   
     steps = {}
     current_step = None
     x_values, y_values = [], []
