@@ -52,5 +52,8 @@ A collection of LTspice simulations, Python scripts developed as part of the **I
 | VSAT | ![VSAT](Q5_Vsat_plots.png) |
 | RDSW | ![RDSW](Q5_rdsw_plots.png) |
 
+### Q6 - Approximate match
+
+**Python Scrpt** 'Q6.py'
 
 
