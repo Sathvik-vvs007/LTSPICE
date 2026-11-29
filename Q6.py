@@ -1,17 +1,4 @@
-"""
-Q6 - Approximate TCAD-SPICE matching.
 
-Put these four two-column exports beside this script:
-  tcad_id_vg.csv, spice_id_vg.csv
-  tcad_id_vd.csv, spice_id_vd.csv
-
-Column 1: swept voltage (V). Column 2: drain current ID (A).
-CSV, tab, and whitespace-separated files are accepted.
-Header/non-numeric lines are ignored.
-
-Install: pip install numpy matplotlib
-Run: python Q6_approximate_match.py
-"""
 
 from pathlib import Path
 import re
